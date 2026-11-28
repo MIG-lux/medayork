@@ -47,7 +47,7 @@
 </main>
 
 <script src="datos/conexion.js?v=20261117"></script>
-<script src="datos/respaldo.js?v=20261120"></script>
+<script src="datos/respaldo.js?v=20261128"></script>
 <script src="js/datos.js?v=20261120"></script>
 <script>
 (function(){
@@ -67,7 +67,7 @@
   $('#ant').addEventListener('click',function(){pagina--;pinta()});
   $('#sig').addEventListener('click',function(){pagina++;pinta()});
   MY.cargar(function(d){
-    lista=d.productos.filter(function(p){return p.visible!==false&&p.nuevo&&p.fotos&&p.fotos.length&&p.estado!=='agotado'});
+    lista=d.productos.filter(function(p){return p.visible!==false&&p.nuevo&&p.fotos&&p.fotos.length&&p.estado!=='agotado'&&p.estado!=='vendido'});
     pinta();
   });
 })();
