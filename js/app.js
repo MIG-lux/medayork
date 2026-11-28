@@ -48,6 +48,7 @@
 
   /* ---------- 2. Tarjetas y catálogo ---------- */
   function textoEstado(p) {
+    if (p.estado === 'vendido') return 'Vendido';
     if (p.estado === 'agotado') return 'Agotado · pídelo por encargo';
     if (p.estado === 'stock') return 'En stock';
     return 'Bajo encargo';
@@ -64,10 +65,10 @@
     }
     var marca = p.marca ? esc(p.marca) : '&nbsp;';                 // sin marca confirmada no se muestra ninguna
     var tallas = esc(MY.textoTallas(p));
-    return '<article class="card sube' + (yaPintado ? ' in' : '') + (p.estado === 'agotado' ? ' agotado' : '') + '">' +
+    return '<article class="card sube' + (yaPintado ? ' in' : '') + (p.estado === 'agotado' || p.estado === 'vendido' ? ' agotado' : '') + '">' +
       '<a class="foto" href="#' + esc(p.ref) + '" aria-label="Ver ' + altFoto(p) + '">' +
       '<img src="' + esc(MY.foto(p.fotos[0])) + '" alt="' + altFoto(p) + '" width="800" height="1000" loading="lazy" decoding="async">' +
-      '<span class="ruta mono">' + (p.estado === 'stock' ? 'En Medellín' : (p.estado === 'agotado' ? 'Agotado' : 'JFK → MDE')) + '</span>' +
+      '<span class="ruta mono">' + (p.estado === 'stock' ? 'En Medellín' : (p.estado === 'vendido' ? 'Vendido' : (p.estado === 'agotado' ? 'Agotado' : 'JFK → MDE'))) + '</span>' +
       (MY.enBF(p) ? '<span class="sello bf anim' : '<span class="sello anim') + (yaPintado ? ' in' : '') + '">' + (MY.enBF(p) ? 'Black Friday' : 'Original') + '</span></a>' +
       '<div class="mono" style="margin-top:12px">' + marca + '</div>' +
       '<h3><a href="#' + esc(p.ref) + '">' + esc(p.nombre) + '</a></h3>' +
@@ -84,6 +85,8 @@
     $$('[data-seccion]').forEach(function (sec) {
       var nombre = sec.getAttribute('data-seccion');
       var lista = visibles().filter(function (p) { return p.seccion === nombre && p.fotos && p.fotos.length; });
+      // Lo vendido va al final de la sección (se muestra para que pidan uno igual por encargo)
+      lista = lista.filter(function (p) { return p.estado !== 'vendido'; }).concat(lista.filter(function (p) { return p.estado === 'vendido'; }));
       var f = filtros[nombre] || (filtros[nombre] = { cat: 'todo', estado: 'todo', limite: POR_TANDA });
       var unicos = function (campo) { return lista.map(function (p) { return p[campo]; }).filter(function (c, i, a) { return c && a.indexOf(c) === i; }); };
       var chips = '<button class="chip" data-f="cat" data-v="todo">Todo</button>' +
@@ -113,7 +116,7 @@
 
   /* ---------- 3. Carrusel ---------- */
   function pintaCarrusel() {
-    var lista = visibles().filter(function (p) { return p.fotos && p.fotos.length && p.nuevo && p.estado !== 'agotado'; });
+    var lista = visibles().filter(function (p) { return p.fotos && p.fotos.length && p.nuevo && p.estado !== 'agotado' && p.estado !== 'vendido'; });
     $('#llegadas').hidden = !lista.length;
     $('#carrusel').innerHTML = lista.map(function (p) {
       return '<a class="lleg" href="#' + esc(p.ref) + '">' +
@@ -316,7 +319,7 @@
     var items = visibles().filter(function (p) { return p.fotos && p.fotos.length && p.precio && p.marca; }).map(function (p) {
       return { '@type': 'Product', name: p.nombre + ' ' + p.marca, sku: p.ref, color: p.color, brand: { '@type': 'Brand', name: p.marca }, image: new URL(MY.foto(p.fotos[0]), location.href).href,
         offers: { '@type': 'Offer', priceCurrency: 'COP', price: (MY.enBF(p) && p.precio_bf) || p.precio,
-          availability: 'https://schema.org/' + (p.estado === 'stock' ? 'InStock' : (p.estado === 'agotado' ? 'OutOfStock' : 'PreOrder')) } };
+          availability: 'https://schema.org/' + (p.estado === 'stock' ? 'InStock' : (p.estado === 'agotado' || p.estado === 'vendido' ? 'OutOfStock' : 'PreOrder')) } };
     });
     if (!items.length) return;
     var s = document.createElement('script'); s.type = 'application/ld+json'; s.id = 'ld-productos';
