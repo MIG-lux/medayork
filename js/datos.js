@@ -61,6 +61,11 @@
     if (isNaN(ini) || isNaN(fin) || ahora < ini) return 'apagado';
     return ahora <= fin ? 'abierto' : 'cerrado';
   };
+  // Promo de gorras de diciembre: activa en la hoja (promo_activo) y, si tiene fecha de fin, hasta esa fecha
+  MY.promoGorras = function () {
+    var g = (MY.datos.config || {}).promo_gorras || {};
+    return !!g.activo && !(g.fin && Date.now() > Date.parse(g.fin));
+  };
   MY.enBF = function (p) { return MY.estadoBF() === 'abierto' && p.bf && p.estado === 'stock'; };
   // Un solo precio. El precio anterior tachado solo sale si hay precio_bf MENOR que precio (descuento real).
   MY.precioHTML = function (p) {
@@ -91,11 +96,13 @@
   // Mensajes: uno distinto por lugar, para saber de dónde salió cada pedido.
   MY.msj = {
     general: function () { return 'Hola Medayork, vengo de la web y quiero hacer un pedido.'; },
+    promo: function () { return 'Hola Medayork, quiero aprovechar la promo de diciembre: 2 gorras o más con descuento. Me gustan estas: '; },
     tallas: function () { return 'Hola Medayork, tengo una duda con la talla de una prenda.'; },
     producto: function (p, talla) {
       var t = talla || (p.tallas && p.tallas.length === 1 ? p.tallas[0] : (MY.unica(p) ? '' : '__'));
       var cola = ' (Ref. ' + p.ref + ')' + (t ? ', talla ' + t : '');
       if (MY.enBF(p)) return 'Hola Medayork, quiero del Black Friday: ' + MY.nombreLargo(p) + cola + '.';
+      if (MY.promoGorras() && p.categoria === 'gorras' && p.estado === 'stock') return 'Hola Medayork, quiero la ' + MY.nombreLargo(p) + cola + '. Vi la promo de diciembre: 2 gorras o más con descuento.';
       if (p.estado === 'stock') return 'Hola Medayork, quiero ' + MY.nombreLargo(p) + cola + '. ¿Está disponible?';
       return 'Hola Medayork, quiero encargar ' + MY.nombreLargo(p) + ' (Ref. ' + p.ref + '), talla ' + (talla || '__') + '.';
     },

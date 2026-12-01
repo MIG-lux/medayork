@@ -46,6 +46,16 @@
     tic(); reloj = setInterval(tic, 1000);
   }
 
+  /* ---------- 1b. Promo de gorras de diciembre ---------- */
+  function pintaPromo() {
+    var activa = MY.promoGorras();
+    $('#gorras').hidden = !activa; $('#cinta-promo').hidden = !activa; $('#faq-promo').hidden = !activa; $('#menu-promo').hidden = !activa;
+    if (!activa) return;
+    var gorras = visibles().filter(function (p) { return p.categoria === 'gorras' && p.estado === 'stock' && p.fotos && p.fotos.length; });
+    $('#promo-rejilla').innerHTML = gorras.map(tarjeta).join('');
+    $('#promo-wa').href = MY.wa(MY.msj.promo());
+  }
+
   /* ---------- 2. Tarjetas y catálogo ---------- */
   function textoEstado(p) {
     if (p.estado === 'vendido') return 'Vendido';
@@ -369,7 +379,7 @@
     if (c.frase_portada) $('#frase').textContent = c.frase_portada;
     if (c.instagram) $('#l-ig').href = c.instagram;
     if (c.tiktok) $('#l-tt').href = c.tiktok;
-    MY.enlaces(); pintaBF(); pintaCarrusel(); pintaCatalogo(); pintaHype(); datosProductos();
+    MY.enlaces(); pintaBF(); pintaPromo(); pintaCarrusel(); pintaCatalogo(); pintaHype(); datosProductos();
     if (!yaPintado) mirarHash();
     yaPintado = true;
   }
