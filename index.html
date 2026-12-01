@@ -25,7 +25,7 @@
 <!-- Las letras cargan sin frenar la primera pantalla (media="print" y luego se activan) -->
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@900&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&family=Inter:wght@400;500&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="css/estilos.css?v=20261123">
+<link rel="stylesheet" href="css/estilos.css?v=20261201">
 <link rel="preload" as="image" href="img/portada-v.webp" media="(max-width:759px)">
 <link rel="preload" as="image" href="img/portada-h.webp" media="(min-width:760px)">
 <script type="application/ld+json">
@@ -35,6 +35,7 @@
 <body>
 <a class="salto mono" href="#catalogo">Ir al catálogo</a>
 
+<a class="cinta mono" id="cinta-promo" href="#gorras" hidden><b>Diciembre en Medayork</b> · lleva 2 gorras o más con descuento decembrino →</a>
 <a class="cinta mono" id="cinta" href="#black-friday" hidden><b>Black Friday Medayork</b> · rebajas en lo que ya está en Medellín →</a>
 
 <nav class="nav" aria-label="Principal"><div class="wrap">
@@ -83,6 +84,25 @@
   </div>
   <div class="carrusel" id="carrusel" tabindex="0" aria-label="Lo último que llegó"></div>
   <noscript><div class="wrap"><p style="max-width:520px;margin-bottom:14px">Tu navegador tiene JavaScript apagado y por eso no se ve el catálogo. Escríbenos y te lo mandamos por WhatsApp.</p><a class="btn solid" href="https://wa.me/573226759950?text=Hola%20Medayork%2C%20quiero%20ver%20el%20cat%C3%A1logo.">Pedir el catálogo por WhatsApp →</a></div></noscript>
+</section>
+
+<!-- Promo de gorras de diciembre: se prende y apaga en la hoja (Config: promo_activo, promo_fin) -->
+<section class="bf promo" id="gorras" hidden>
+  <div class="fantasma" aria-hidden="true" data-t="Diciembre"></div>
+  <div class="wrap">
+    <div class="mono" style="color:var(--niebla);margin-bottom:16px">[ Rockefeller Center · Navidad en Nueva York ]</div>
+    <span class="sello bf anim">Diciembre<small>MDE ⇄ JFK</small></span>
+    <h2 class="disp">Gorras de <em>diciembre</em></h2>
+    <div class="ser" style="font-size:26px;color:var(--arcilla)">Lleva 2 o más y te damos un descuento decembrino.</div>
+    <ol class="bf-pasos">
+      <li>Elige 2 gorras o más.</li>
+      <li>Escríbenos por WhatsApp y te decimos tu descuento.</li>
+      <li>Te llevamos tu pedido.</li>
+    </ol>
+    <div class="rejilla" id="promo-rejilla"></div>
+    <a class="btn solid promo-wa" id="promo-wa" data-b="promo" href="https://wa.me/573226759950" target="_blank" rel="noopener">Pedir mis gorras →</a>
+    <p class="mono nota">Unidades limitadas a lo que hay en stock en Medellín.</p>
+  </div>
 </section>
 
 <section class="bf" id="black-friday" hidden>
@@ -267,6 +287,7 @@
     <details><summary>¿Cómo funcionan los 2 abonos?</summary><p>Pagas el 50 % para separar tu prenda o hacer tu encargo, y el otro 50 % cuando la recibes. Todo se coordina por WhatsApp.</p></details>
     <details><summary>¿Qué pasa si no hay mi talla?</summary><p>Si no está en stock, la buscamos en Nueva York y te la traemos por encargo: tarda de 15 a 20 días y la separas con el 50 %. Si no la conseguimos, te avisamos antes de recibir cualquier pago.</p></details>
     <details><summary>¿Hacen envíos fuera de Medellín?</summary><p>Por ahora solo entregamos en Medellín.</p></details>
+    <details id="faq-promo" hidden><summary>¿Cómo funciona la promo de gorras?</summary><p>Si llevas 2 gorras o más te damos un descuento decembrino. Escríbenos por WhatsApp con las que te gustan y te decimos el valor final.</p></details>
     <details id="faq-bf" hidden><summary>¿Cómo funciona el Black Friday?</summary><p>Son rebajas sobre lo que ya tenemos en stock en Medellín. Va hasta la fecha de cierre o hasta que se agoten las unidades.</p></details>
   </div>
 </section>
@@ -313,6 +334,7 @@
     <div class="menu-cab"><span class="mono">[ MDE ⇄ JFK ]</span><button class="cerrar" data-cerrar-menu type="button" aria-label="Cerrar menú">✕</button></div>
     <div id="menu-secciones"></div>
     <div class="menu-otros mono">
+      <a href="#gorras" id="menu-promo" hidden>Gorras de diciembre</a>
       <a href="#black-friday" id="menu-bf" hidden>Black Friday</a>
       <a href="#llegadas">Llegó y está en hype</a>
       <a href="#seguimiento">Sigue tu encargo</a>
@@ -334,8 +356,8 @@
 
 <!-- Orden obligatorio: conexión → respaldo → datos compartidos → página -->
 <script src="datos/conexion.js?v=20261117" defer></script>
-<script src="datos/respaldo.js?v=20261128" defer></script>
-<script src="js/datos.js?v=20261120" defer></script>
-<script src="js/app.js?v=20261128" defer></script>
+<script src="datos/respaldo.js?v=20261201" defer></script>
+<script src="js/datos.js?v=20261201" defer></script>
+<script src="js/app.js?v=20261201" defer></script>
 </body>
 </html>
