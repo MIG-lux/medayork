@@ -132,6 +132,10 @@ section{padding:var(--sec) 0}
 .cuenta b{display:block;font-family:var(--disp);font-weight:900;font-size:38px;line-height:1}
 .bf .fila{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
 .bf .nota{color:var(--niebla);margin-top:14px}
+/* Promo de gorras de diciembre (usa el mismo fondo que Black Friday) */
+.promo .rejilla{margin:28px 0 22px}
+.promo .estado{background:var(--arcilla);color:var(--asfalto)}
+.promo-wa{width:100%;max-width:420px}
 /* Las dos "puertas" grandes del Black Friday: Hombre (ladrillo) y Mujer (arcilla) */
 .puertas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;max-width:640px}
 .puerta{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:108px;padding:14px 16px;clip-path:polygon(0 0,88% 0,100% 18%,100% 100%,0 100%);transition:transform .18s,filter .18s}
