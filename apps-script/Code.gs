@@ -34,7 +34,7 @@ const COLUMNAS = {
   Clics: ['fecha', 'boton', 'seccion', 'ref', 'origen']
 };
 // Lo único de Config que la página puede leer. El correo extra NUNCA sale de la hoja.
-const CONFIG_PUBLICA = ['whatsapp', 'instagram', 'tiktok', 'frase_portada', 'tiempo_encargo', 'bf_activo', 'bf_inicio', 'bf_fin'];
+const CONFIG_PUBLICA = ['whatsapp', 'instagram', 'tiktok', 'frase_portada', 'tiempo_encargo', 'bf_activo', 'bf_inicio', 'bf_fin', 'promo_activo', 'promo_fin'];
 
 /* ---------- 3. Menú dentro de la hoja ---------- */
 function onOpen() {
@@ -97,14 +97,14 @@ function sembrar(nombre, h) {
       ["MY-0140", "Cortavientos", "Nike", "hombre", "chaquetas", "Azul y blanco", "M", 200000, "", "sí", "stock", "my-0140.webp", "no", "no", "sí"],
       ["MY-0233", "Sudadera", "Nike", "mujer", "pantalones", "Azul oscuro", "S", 180000, "", "sí", "stock", "my-0233.webp", "no", "no", "sí"],
       ["MY-0101", "Camiseta estampada", "Nike", "hombre", "camisetas", "Negro", "L", 110000, "", "sí", "stock", "my-0101.webp", "no", "no", "sí"],
-      ["MY-0102", "Camiseta Trefoil", "Adidas", "hombre", "camisetas", "Negro", "L", 90000, "", "sí", "stock", "my-0102.webp", "no", "no", "sí"],
+      ["MY-0102", "Camiseta Trefoil", "Adidas", "hombre", "camisetas", "Negro", "L", 90000, "", "sí", "vendido", "my-0102.webp", "no", "no", "no"],
       ["MY-0103", "Camiseta Trefoil", "Adidas", "hombre", "camisetas", "Blanco", "L", 90000, "", "sí", "stock", "my-0103.webp", "no", "no", "sí"],
       ["MY-0104", "Camiseta Trefoil Colombia", "Adidas", "hombre", "camisetas", "Blanco", "S, M", 90000, "", "sí", "stock", "my-0104.webp", "no", "no", "sí"],
       ["MY-0106", "Polo", "Nike", "hombre", "polos", "Blanco", "M", 130000, "", "sí", "vendido", "my-0106.webp", "no", "no", "sí"],
       ["MY-0107", "Morral", "Nike", "hombre", "morrales", "Verde y negro", "", 150000, "", "sí", "stock", "my-0107.webp", "no", "no", "sí"],
       ["MY-0108", "Morral", "Jordan", "hombre", "morrales", "Turquesa y negro", "", 150000, "", "sí", "stock", "my-0108.webp", "no", "no", "sí"],
       ["MY-0109", "Camiseta Trefoil", "Adidas", "hombre", "camisetas", "Crema", "XL", 90000, "", "sí", "stock", "my-0109.webp", "no", "no", "sí"],
-      ["MY-0111", "Hoodie", "Nike", "hombre", "hoodies", "Blanco", "L", 150000, "", "sí", "stock", "my-0111.webp", "no", "no", "sí"],
+      ["MY-0111", "Hoodie", "Nike", "hombre", "hoodies", "Blanco", "L", 150000, "", "sí", "vendido", "my-0111.webp", "no", "no", "no"],
       ["MY-0113", "Buzo cuello redondo", "Nike", "hombre", "buzos", "Crema", "M", 130000, "", "sí", "stock", "my-0113.webp", "no", "no", "sí"],
       ["MY-0114", "Pantaloneta Brasil", "Jordan", "hombre", "pantalonetas", "Azul y amarillo", "M", 140000, "", "sí", "stock", "my-0114.webp", "no", "no", "sí"],
       ["MY-0115", "Camiseta oversize", "Nike", "hombre", "camisetas", "Blanco hueso", "XL", 120000, "", "sí", "stock", "my-0115.webp", "no", "no", "sí"],
@@ -121,20 +121,20 @@ function sembrar(nombre, h) {
       ["MY-0133", "Pantaloneta 23", "Jordan", "hombre", "pantalonetas", "Rojo", "M", 140000, "", "sí", "vendido", "my-0133.webp", "no", "no", "sí"],
       ["MY-0134", "Pantaloneta de malla", "Jordan", "hombre", "pantalonetas", "Verde oliva", "M", 140000, "", "sí", "stock", "my-0134.webp", "no", "no", "sí"],
       ["MY-0136", "Pantaloneta", "Nike", "hombre", "pantalonetas", "Negro", "M", 140000, "", "sí", "stock", "my-0136.webp", "no", "no", "sí"],
-      ["MY-0137", "Pantaloneta 23", "Jordan", "hombre", "pantalonetas", "Negro", "M", 140000, "", "sí", "stock", "my-0137.webp", "no", "no", "sí"],
+      ["MY-0137", "Pantaloneta 23", "Jordan", "hombre", "pantalonetas", "Negro", "M", 140000, "", "sí", "vendido", "my-0137.webp", "no", "no", "no"],
       ["MY-0141", "Pantaloneta", "Nike", "hombre", "pantalonetas", "Gris", "M", 140000, "", "sí", "vendido", "my-0141.webp", "no", "no", "sí"],
       ["MY-0142", "Pantaloneta 23", "Jordan", "hombre", "pantalonetas", "Azul oscuro", "M", 140000, "", "sí", "stock", "my-0142.webp", "no", "no", "sí"],
       ["MY-0143", "Camiseta oversize", "The North Face", "hombre", "camisetas", "Negro", "M", 120000, "", "sí", "stock", "my-0143.webp", "no", "no", "sí"],
       ["MY-0145", "Pantaloneta", "Nike", "hombre", "pantalonetas", "Azul oscuro", "L", 140000, "", "sí", "stock", "my-0145.webp", "no", "no", "sí"],
-      ["MY-0146", "Pantaloneta 23", "Jordan", "hombre", "pantalonetas", "Gris", "M", 140000, "", "sí", "stock", "my-0146.webp", "no", "no", "sí"],
-      ["MY-0147", "Camiseta estampada", "Nike", "hombre", "camisetas", "Rojo", "M", 120000, "", "sí", "stock", "my-0147.webp", "no", "no", "sí"],
+      ["MY-0146", "Pantaloneta 23", "Jordan", "hombre", "pantalonetas", "Gris", "M", 140000, "", "sí", "vendido", "my-0146.webp", "no", "no", "no"],
+      ["MY-0147", "Camiseta estampada", "Nike", "hombre", "camisetas", "Rojo", "M", 120000, "", "sí", "vendido", "my-0147.webp", "no", "no", "no"],
       ["MY-0148", "Pantaloneta", "Nike", "hombre", "pantalonetas", "Crema", "M", 140000, "", "sí", "stock", "my-0148.webp", "no", "no", "sí"],
       ["MY-0149", "Morral", "Nike", "hombre", "morrales", "Negro", "", 150000, "", "sí", "stock", "my-0149.webp", "no", "no", "sí"],
       ["MY-0150", "Morral", "Nike", "hombre", "morrales", "Rojo", "", 150000, "", "sí", "stock", "my-0150.webp", "no", "no", "sí"],
       ["MY-0151", "Morral", "Nike", "hombre", "morrales", "Vinotinto", "", 180000, "", "sí", "stock", "my-0151.webp", "no", "no", "sí"],
       ["MY-0152", "Morral", "Nike", "hombre", "morrales", "Café", "", 150000, "", "sí", "stock", "my-0152.webp", "no", "no", "sí"],
       ["MY-0153", "Morral con tapa", "Nike", "hombre", "morrales", "Negro", "", 150000, "", "sí", "stock", "my-0153.webp", "no", "no", "sí"],
-      ["MY-0201", "Sandalias", "Nike", "mujer", "sandalias", "Arena y terracota", "7", 160000, "", "sí", "stock", "my-0201.webp", "no", "no", "sí"],
+      ["MY-0201", "Sandalias", "Nike", "mujer", "sandalias", "Arena y terracota", "7", 160000, "", "sí", "vendido", "my-0201.webp", "no", "no", "no"],
       ["MY-0204", "Hoodie Never Stop Exploring", "The North Face", "mujer", "hoodies", "Negro", "S", 120000, "", "sí", "stock", "my-0221.webp, my-0204.webp", "no", "no", "sí"],
       ["MY-0205", "Short", "Nike", "mujer", "shorts", "Negro", "M", 110000, "", "sí", "stock", "my-0205.webp", "no", "no", "sí"],
       ["MY-0206", "Short deportivo", "Nike", "mujer", "shorts", "Verde menta", "M, L", 110000, "", "sí", "stock", "my-0206.webp", "no", "no", "sí"],
@@ -183,6 +183,15 @@ function sembrar(nombre, h) {
       ["MY-0413", "Buzo tejido trenzado (mujer)", "U.S. Polo Assn.", "hype", "buzos", "Crudo", "S", 260000, "", "no", "encargo", "my-0413.webp", "sí", "no", "sí"],
       ["MY-0414", "Buzo tejido trenzado manga larga (mujer)", "Tommy Hilfiger", "hype", "buzos", "Vino tinto", "S", 330000, "", "no", "encargo", "my-0414.webp", "sí", "no", "sí"],
       ["MY-0415", "Alosoft Courtside Tennis Dress (mujer)", "Alo", "hype", "vestidos", "Blanco", "XXS, XS, S, M, L", 450000, "", "no", "encargo", "my-0415.webp", "sí", "no", "sí"],
+      ["MY-0164", "Gorra trucker", "Nike", "hombre", "gorras", "Blanco", "", 150000, "", "no", "stock", "my-0164.webp", "no", "no", "sí"],
+      ["MY-0165", "Gorra trucker", "Nike", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0165.webp", "no", "no", "sí"],
+      ["MY-0166", "Gorra Los Angeles Dodgers", "New Era", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0166.webp", "no", "no", "sí"],
+      ["MY-0167", "Gorra San Antonio Spurs", "New Era", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0167.webp", "no", "no", "sí"],
+      ["MY-0168", "Gorra", "Jordan", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0168.webp", "no", "no", "sí"],
+      ["MY-0169", "Gorra swoosh", "Nike", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0169.webp", "no", "no", "sí"],
+      ["MY-0170", "Gorra plana logo", "Nike", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0170.webp", "no", "no", "sí"],
+      ["MY-0171", "Gorra plana Jumpman", "Jordan", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0171.webp", "no", "no", "sí"],
+      ["MY-0172", "Gorra swoosh plana", "Nike", "hombre", "gorras", "Negro", "", 150000, "", "no", "stock", "my-0172.webp", "no", "no", "sí"],
       ['EJEMPLO', 'Fila de ejemplo: cópiala y cambia los datos', 'Nike', 'hombre', 'tenis', 'Blanco', '8, 9, 10', 520000, 480000, 'sí', 'stock', 'my-0109.webp, my-0109-b.webp', 'no', 'sí', 'no']
     ],
     Config: [
@@ -191,7 +200,9 @@ function sembrar(nombre, h) {
       ['tiktok', 'https://www.tiktok.com/@meda_yorkshop', 'Link completo'],
       ['frase_portada', 'Lo original viaja con nosotros.', 'Frase grande de la portada (máximo 6 palabras)'],
       ['tiempo_encargo', '15 a 20 días', 'Solo informativo'],
-      ['bf_activo', 'sí', 'sí = prende Black Friday · no = lo apaga'],
+      ['bf_activo', 'no', 'sí = prende Black Friday · no = lo apaga'],
+      ['promo_activo', 'sí', 'sí = muestra la promo de gorras de diciembre · no = la quita'],
+      ['promo_fin', '', 'Opcional: fecha en que la promo se quita sola (año-mes-día)'],
       ['bf_inicio', '2026-11-16', 'Año-mes-día. Opcional con hora: 2026-11-16 08:00'],
       ['bf_fin', '2026-11-30', 'Año-mes-día (vale hasta las 11:59 p. m.) u hora exacta: 2026-11-30 18:00'],
       ['correo_extra', '', 'Otro correo que también reciba el aviso de cada encargo. No se muestra en la página.']
@@ -226,7 +237,8 @@ function leerConfig() {
     whatsapp: String(c.whatsapp || '').replace(/\D/g, ''),
     instagram: texto(c.instagram, 200), tiktok: texto(c.tiktok, 200),
     frase_portada: texto(c.frase_portada, 80), tiempo_encargo: texto(c.tiempo_encargo, 40),
-    black_friday: { activo: esSi(c.bf_activo), inicio: fechaISO(c.bf_inicio, false), fin: fechaISO(c.bf_fin, true) }
+    black_friday: { activo: esSi(c.bf_activo), inicio: fechaISO(c.bf_inicio, false), fin: fechaISO(c.bf_fin, true) },
+    promo_gorras: { activo: esSi(c.promo_activo), fin: fechaISO(c.promo_fin, true) }
   };
 }
 
